@@ -52,34 +52,29 @@ export default function CommunityScreen() {
           style={({ pressed }) => [styles.newPostBtn, isRTL && styles.rowReverse, pressed && { opacity: 0.85 }]}
           onPress={() => setShowNewPost(true)}
         >
-          <MaterialIcons name="add" size={18} color={Colors.white} />
+          <MaterialIcons name="add" size={16} color={Colors.white} />
           <Text style={styles.newPostBtnText}>{t.community.newPost}</Text>
         </Pressable>
       </View>
 
       {/* Community banner */}
       <View style={[styles.banner, isRTL && styles.rowReverse]}>
-        <MaterialIcons name="people" size={20} color={Colors.primary} />
+        <MaterialIcons name="favorite" size={16} color={Colors.primary} />
         <Text style={[styles.bannerText, isRTL && styles.rtlText]}>{t.community.bannerText}</Text>
       </View>
 
       {/* Posts */}
       <FlatList
         data={posts}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
           <View style={styles.postCard}>
             {/* Post header */}
             <View style={[styles.postHeader, isRTL && styles.rowReverse]}>
-              <Image
-                source={{ uri: item.authorAvatar }}
-                style={[styles.avatar, isRTL ? { marginRight: 0, marginLeft: Spacing.sm } : undefined]}
-                contentFit="cover"
-                transition={100}
-              />
-              <View style={styles.postHeaderInfo}>
+              <Image source={{ uri: item.authorAvatar }} style={styles.avatar} contentFit="cover" />
+              <View style={[styles.postHeaderInfo, isRTL && { marginRight: Spacing.sm, marginLeft: 0 }]}>
                 <Text style={[styles.postAuthor, isRTL && styles.rtlText]}>{item.author}</Text>
                 <View style={[styles.postMeta, isRTL && styles.rowReverse]}>
                   <Text style={styles.postDate}>{item.date}</Text>
@@ -100,34 +95,25 @@ export default function CommunityScreen() {
 
             {/* Post image */}
             {item.image ? (
-              <Image
-                source={{ uri: item.image }}
-                style={styles.postImage}
-                contentFit="cover"
-                transition={200}
-              />
+              <Image source={{ uri: item.image }} style={styles.postImage} contentFit="cover" />
             ) : null}
 
             {/* Post actions */}
             <View style={[styles.postActions, isRTL && styles.rowReverse]}>
               <Pressable
-                style={[styles.actionBtn, item.liked && styles.actionBtnActive, isRTL && styles.rowReverse]}
+                style={[styles.actionBtn, item.liked && styles.actionBtnActive]}
                 onPress={() => toggleLikePost(item.id)}
               >
-                <MaterialIcons
-                  name={item.liked ? 'favorite' : 'favorite-border'}
-                  size={18}
-                  color={item.liked ? Colors.primary : Colors.textMuted}
-                />
+                <MaterialIcons name={item.liked ? 'favorite' : 'favorite-border'} size={18} color={item.liked ? Colors.error : Colors.textMuted} />
                 <Text style={[styles.actionText, item.liked && styles.actionTextActive]}>
                   {item.likes}
                 </Text>
               </Pressable>
-              <Pressable style={[styles.actionBtn, isRTL && styles.rowReverse]}>
+              <Pressable style={styles.actionBtn}>
                 <MaterialIcons name="chat-bubble-outline" size={18} color={Colors.textMuted} />
                 <Text style={styles.actionText}>{item.comments}</Text>
               </Pressable>
-              <Pressable style={[styles.actionBtn, isRTL && styles.rowReverse]}>
+              <Pressable style={styles.actionBtn}>
                 <MaterialIcons name="share" size={18} color={Colors.textMuted} />
                 <Text style={styles.actionText}>{t.common.share}</Text>
               </Pressable>
@@ -140,14 +126,13 @@ export default function CommunityScreen() {
       <Modal
         visible={showNewPost}
         animationType="slide"
-        presentationStyle="pageSheet"
         onRequestClose={() => setShowNewPost(false)}
       >
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={{ flex: 1 }}
         >
-          <View style={[styles.modalContainer, { paddingTop: insets.top + 16 }]}>
+          <View style={[styles.modalContainer, { paddingTop: insets.top }]}>
             <View style={[styles.modalHeader, isRTL && styles.rowReverse]}>
               <Pressable onPress={() => setShowNewPost(false)}>
                 <Text style={styles.cancelText}>{t.common.cancel}</Text>
@@ -171,10 +156,9 @@ export default function CommunityScreen() {
                 placeholder={t.community.postPlaceholder}
                 placeholderTextColor={Colors.textMuted}
                 multiline
+                autoFocus
                 value={newPostContent}
                 onChangeText={setNewPostContent}
-                autoFocus
-                textAlign={isRTL ? 'right' : 'left'}
               />
             </View>
           </View>

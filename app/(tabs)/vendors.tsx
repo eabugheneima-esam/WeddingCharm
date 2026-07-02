@@ -20,13 +20,14 @@ import { useLanguage } from '@/hooks/useLanguage';
 const { width } = Dimensions.get('window');
 
 const CATEGORY_KEYS = ['all', 'venues', 'flowers', 'catering', 'photos', 'music', 'dress', 'cake'] as const;
+type CategoryKey = typeof CATEGORY_KEYS[number];
 
 export default function VendorsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { vendors, toggleSaveVendor } = useApp();
   const { t, isRTL } = useLanguage();
-  const [selectedCategoryKey, setSelectedCategoryKey] = useState<typeof CATEGORY_KEYS[number]>('all');
+  const [selectedCategoryKey, setSelectedCategoryKey] = useState<CategoryKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   const categoryName = t.vendors.categories[selectedCategoryKey];
@@ -62,7 +63,6 @@ export default function VendorsScreen() {
           placeholderTextColor={Colors.textMuted}
           value={searchQuery}
           onChangeText={setSearchQuery}
-          textAlign={isRTL ? 'right' : 'left'}
         />
         {searchQuery.length > 0 ? (
           <Pressable onPress={() => setSearchQuery('')}>
@@ -100,7 +100,7 @@ export default function VendorsScreen() {
       {/* Vendor List */}
       <FlatList
         data={filteredVendors}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
@@ -108,39 +108,36 @@ export default function VendorsScreen() {
             style={({ pressed }) => [styles.vendorCard, pressed && { opacity: 0.92 }]}
             onPress={() => router.push(`/vendor/${item.id}` as any)}
           >
-            <Image
-              source={{ uri: item.image }}
-              style={styles.vendorImage}
-              contentFit="cover"
-              transition={200}
-            />
+            <Image source={{ uri: item.image }} style={styles.vendorImage} contentFit="cover" />
             <Pressable
-              style={[styles.saveBtn, isRTL ? styles.saveBtnRTL : undefined]}
+              style={[styles.saveBtn, isRTL && styles.saveBtnRTL]}
               onPress={() => toggleSaveVendor(item.id)}
             >
               <MaterialIcons
                 name={item.saved ? 'bookmark' : 'bookmark-border'}
-                size={20}
-                color={item.saved ? Colors.primary : Colors.white}
+                size={18}
+                color={Colors.white}
               />
             </Pressable>
-            <View style={[styles.categoryBadge, isRTL ? styles.categoryBadgeRTL : undefined]}>
+            <View style={[styles.categoryBadge, isRTL && styles.categoryBadgeRTL]}>
               <Text style={styles.categoryBadgeText}>{item.category}</Text>
             </View>
+
             <View style={styles.vendorInfo}>
               <View style={styles.vendorInfoTop}>
                 <View style={[styles.vendorNameRow, isRTL && styles.rowReverse]}>
-                  <Text style={[styles.vendorName, isRTL && styles.rtlText]}>{item.name}</Text>
+                  <Text style={[styles.vendorName, isRTL && styles.rtlText]} numberOfLines={1}>{item.name}</Text>
                   <View style={[styles.ratingBadge, isRTL && styles.rowReverse]}>
                     <MaterialIcons name="star" size={12} color={Colors.warning} />
                     <Text style={styles.ratingText}>{item.rating}</Text>
                   </View>
                 </View>
                 <View style={[styles.locationRow, isRTL && styles.rowReverse]}>
-                  <MaterialIcons name="place" size={14} color={Colors.textMuted} />
+                  <MaterialIcons name="location-on" size={13} color={Colors.textMuted} />
                   <Text style={styles.locationText}>{item.location}</Text>
                 </View>
               </View>
+
               <View style={[styles.vendorInfoBottom, isRTL && styles.rowReverse]}>
                 <View style={[styles.tagsRow, isRTL && styles.rowReverse]}>
                   {item.tags.slice(0, 2).map((tag) => (

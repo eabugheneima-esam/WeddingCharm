@@ -1,24 +1,24 @@
 // Wedding Community App Theme
 export const Colors = {
   // Primary palette - warm cream & blush
-  primary: '#C4866A',        // Dusty terracotta/rose
-  primaryLight: '#E8C4B0',   // Light blush
-  primaryDark: '#9A5E48',    // Deep rose
+  primary: '#C4866A', // Dusty terracotta/rose
+  primaryLight: '#E8C4B0', // Light blush
+  primaryDark: '#9A5E48', // Deep rose
 
   // Secondary - sage green
   secondary: '#8A9E7B',
   secondaryLight: '#C5D4BC',
 
   // Surfaces
-  background: '#FDF8F4',     // Warm cream
+  background: '#FDF8F4', // Warm cream
   surface: '#FFFFFF',
-  surfaceAlt: '#FAF3EE',     // Soft peach-cream
+  surfaceAlt: '#FAF3EE', // Soft peach-cream
   card: '#FFFFFF',
 
   // Text
-  textPrimary: '#3D2B1F',    // Dark warm brown
-  textSecondary: '#7A5C4F',  // Medium brown
-  textMuted: '#B39080',      // Muted warm
+  textPrimary: '#3D2B1F', // Dark warm brown
+  textSecondary: '#7A5C4F', // Medium brown
+  textMuted: '#B39080', // Muted warm
   textLight: '#D4B8AA',
 
   // UI

@@ -17,6 +17,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 const { width, height } = Dimensions.get('window');
 
+const ONBOARDING_IMAGES = [
+  'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
+  'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800',
+  'https://images.unsplash.com/photo-1510076857177-7470076d4098?w=800',
+];
+
 export default function OnboardingScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
@@ -29,19 +35,19 @@ export default function OnboardingScreen() {
       id: 1,
       title: t.onboarding.slide1Title,
       subtitle: t.onboarding.slide1Subtitle,
-      image: require('@/assets/images/onboarding1.png'),
+      image: ONBOARDING_IMAGES[0],
     },
     {
       id: 2,
       title: t.onboarding.slide2Title,
       subtitle: t.onboarding.slide2Subtitle,
-      image: require('@/assets/images/onboarding2.png'),
+      image: ONBOARDING_IMAGES[1],
     },
     {
       id: 3,
       title: t.onboarding.slide3Title,
       subtitle: t.onboarding.slide3Subtitle,
-      image: require('@/assets/images/onboarding3.png'),
+      image: ONBOARDING_IMAGES[2],
     },
   ];
 
@@ -72,34 +78,24 @@ export default function OnboardingScreen() {
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={handleScroll}
-        scrollEventThrottle={16}
       >
         {SLIDES.map((slide) => (
-          <View key={slide.id} style={[styles.slide, { width }]}>
-            <Image
-              source={slide.image}
-              style={styles.slideImage}
-              contentFit="cover"
-              transition={300}
-            />
+          <View key={slide.id} style={styles.slide}>
+            <Image source={{ uri: slide.image }} style={styles.slideImage} contentFit="cover" />
             <LinearGradient
-              colors={['transparent', 'rgba(253,248,244,0.85)', Colors.background]}
+              colors={['transparent', 'rgba(253,248,244,0.7)', Colors.background]}
               style={styles.gradient}
-              locations={[0.3, 0.6, 1]}
             />
           </View>
         ))}
       </ScrollView>
 
       {/* Content overlay */}
-      <View style={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
+      <View style={[styles.content, { paddingBottom: insets.bottom + Spacing.xl }]}>
         {/* Dots */}
         <View style={styles.dots}>
           {SLIDES.map((_, i) => (
-            <View
-              key={i}
-              style={[styles.dot, i === currentIndex && styles.dotActive]}
-            />
+            <View key={i} style={[styles.dot, i === currentIndex && styles.dotActive]} />
           ))}
         </View>
 
@@ -116,21 +112,21 @@ export default function OnboardingScreen() {
         </Pressable>
 
         {currentIndex < SLIDES.length - 1 ? (
-          <Pressable onPress={handleSkip} style={styles.skipBtn}>
+          <Pressable style={styles.skipBtn} onPress={handleSkip}>
             <Text style={styles.skipText}>{t.onboarding.skip}</Text>
           </Pressable>
         ) : null}
       </View>
 
       {/* Top bar: skip + language toggle */}
-      <View style={[styles.topBar, { top: insets.top + 12 }]}>
+      <View style={[styles.topBar, { top: insets.top + Spacing.base }, isRTL && styles.rowReverse]}>
         {currentIndex < SLIDES.length - 1 ? (
           <Pressable style={styles.topSkip} onPress={handleSkip}>
             <Text style={styles.topSkipText}>{t.onboarding.skip}</Text>
           </Pressable>
         ) : <View />}
         <Pressable style={styles.langToggle} onPress={toggleLanguage}>
-          <MaterialIcons name="language" size={16} color={Colors.textSecondary} />
+          <MaterialIcons name="language" size={14} color={Colors.textSecondary} />
           <Text style={styles.langToggleText}>{language === 'en' ? 'عربي' : 'EN'}</Text>
         </Pressable>
       </View>
@@ -144,7 +140,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   slide: {
-    height: height,
+    width,
+    height,
     position: 'relative',
   },
   slideImage: {
@@ -200,6 +197,9 @@ const styles = StyleSheet.create({
   rtlText: {
     textAlign: 'center',
     writingDirection: 'rtl',
+  },
+  rowReverse: {
+    flexDirection: 'row-reverse',
   },
   primaryBtn: {
     backgroundColor: Colors.primary,

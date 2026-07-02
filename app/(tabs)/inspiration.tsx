@@ -23,7 +23,6 @@ const COL_WIDTH = (width - PADDING * 2 - COL_GAP) / 2;
 type FilterKey = 'all' | 'garden' | 'beach' | 'rustic' | 'floral' | 'romantic' | 'classic';
 const FILTER_KEYS: FilterKey[] = ['all', 'garden', 'beach', 'rustic', 'floral', 'romantic', 'classic'];
 
-// Map filter key to English tag names (data uses English tags)
 const FILTER_EN_TAGS: Record<FilterKey, string> = {
   all: 'All',
   garden: 'Garden',
@@ -49,7 +48,7 @@ export default function InspirationScreen() {
   const rightColumn = filtered.filter((_, i) => i % 2 === 1);
 
   const renderColumn = (items: typeof filtered) => (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, gap: Spacing.sm }}>
       {items.map((item) => {
         const imgHeight = 120 + (parseInt(item.id) * 37 % 90);
         return (
@@ -58,44 +57,23 @@ export default function InspirationScreen() {
             style={({ pressed }) => [styles.inspirationCard, pressed && { opacity: 0.9 }]}
             onPress={() => router.push(`/inspiration/${item.id}` as any)}
           >
-            <Image
-              source={{ uri: item.image }}
-              style={[styles.inspirationImage, { height: imgHeight }]}
-              contentFit="cover"
-              transition={200}
-            />
+            <Image source={{ uri: item.image }} style={[styles.inspirationImage, { height: imgHeight }]} contentFit="cover" />
             <View style={[styles.cardActions, isRTL && styles.rowReverse]}>
               <Pressable
                 style={styles.actionBtn}
                 onPress={() => toggleLikeInspiration(item.id)}
               >
-                <MaterialIcons
-                  name={item.liked ? 'favorite' : 'favorite-border'}
-                  size={16}
-                  color={item.liked ? Colors.primary : Colors.textMuted}
-                />
+                <MaterialIcons name={item.liked ? 'favorite' : 'favorite-border'} size={16} color={item.liked ? Colors.error : Colors.textMuted} />
                 <Text style={styles.actionCount}>{item.likes}</Text>
               </Pressable>
-              <Pressable
-                style={styles.actionBtn}
-                onPress={() => toggleSaveInspiration(item.id)}
-              >
-                <MaterialIcons
-                  name={item.saved ? 'bookmark' : 'bookmark-border'}
-                  size={16}
-                  color={item.saved ? Colors.primary : Colors.textMuted}
-                />
+              <Pressable onPress={() => toggleSaveInspiration(item.id)}>
+                <MaterialIcons name={item.saved ? 'bookmark' : 'bookmark-border'} size={16} color={item.saved ? Colors.primary : Colors.textMuted} />
               </Pressable>
             </View>
-            <Text style={[styles.cardTitle, isRTL && styles.rtlText]} numberOfLines={1}>{item.title}</Text>
+            <Text style={[styles.cardTitle, isRTL && styles.rtlText]} numberOfLines={2}>{item.title}</Text>
             <View style={[styles.authorRow, isRTL && styles.rowReverse]}>
-              <Image
-                source={{ uri: item.authorAvatar }}
-                style={styles.authorAvatar}
-                contentFit="cover"
-                transition={100}
-              />
-              <Text style={[styles.authorName, isRTL && styles.rtlText]} numberOfLines={1}>{item.author}</Text>
+              <Image source={{ uri: item.authorAvatar }} style={styles.authorAvatar} contentFit="cover" />
+              <Text style={styles.authorName} numberOfLines={1}>{item.author}</Text>
             </View>
           </Pressable>
         );
@@ -118,7 +96,7 @@ export default function InspirationScreen() {
         <FlatList
           horizontal
           data={FILTER_KEYS}
-          keyExtractor={(item) => item}
+          keyExtractor={item => item}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={[styles.filterScroll, isRTL && styles.filterScrollRTL]}
           renderItem={({ item }) => (
@@ -136,14 +114,13 @@ export default function InspirationScreen() {
 
       {/* Masonry grid */}
       <FlatList
-        data={[{ key: 'masonry' }]}
-        keyExtractor={(item) => item.key}
+        data={[{ key: 'grid' }]}
+        keyExtractor={item => item.key}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.masonryContainer}
         renderItem={() => (
-          <View style={[styles.masonryRow, isRTL && styles.rowReverse]}>
+          <View style={[styles.masonryRow, { gap: COL_GAP }]}>
             {renderColumn(isRTL ? rightColumn : leftColumn)}
-            <View style={{ width: COL_GAP }} />
             {renderColumn(isRTL ? leftColumn : rightColumn)}
           </View>
         )}
@@ -229,7 +206,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
-    marginBottom: Spacing.sm,
     ...Shadow.sm,
   },
   inspirationImage: {

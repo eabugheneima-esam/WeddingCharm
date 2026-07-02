@@ -55,7 +55,7 @@ export default function VendorDetailScreen() {
   };
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom }]}>
+    <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Gallery */}
         <View style={styles.gallery}>
@@ -63,40 +63,31 @@ export default function VendorDetailScreen() {
             source={{ uri: vendor.gallery[activeGalleryIndex] }}
             style={styles.heroImage}
             contentFit="cover"
-            transition={300}
           />
           {/* Gallery thumbnails */}
-          <View style={[styles.galleryThumbs, isRTL && styles.rowReverse]}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.galleryThumbs}>
             {vendor.gallery.map((img, idx) => (
               <Pressable key={idx} onPress={() => setActiveGalleryIndex(idx)}>
                 <Image
                   source={{ uri: img }}
-                  style={[
-                    styles.thumb,
-                    idx === activeGalleryIndex && styles.thumbActive,
-                  ]}
+                  style={[styles.thumb, idx === activeGalleryIndex && styles.thumbActive]}
                   contentFit="cover"
-                  transition={100}
                 />
               </Pressable>
             ))}
-          </View>
+          </ScrollView>
 
           {/* Back button */}
           <Pressable
-            style={[styles.backBtn, { top: insets.top + 12 }, isRTL ? styles.backBtnRTL : undefined]}
+            style={[styles.backBtn, { top: insets.top + 8 }, isRTL && styles.backBtnRTL]}
             onPress={() => router.back()}
           >
-            <MaterialIcons
-              name={isRTL ? 'arrow-forward' : 'arrow-back'}
-              size={22}
-              color={Colors.textPrimary}
-            />
+            <MaterialIcons name={isRTL ? 'arrow-forward' : 'arrow-back'} size={22} color={Colors.textPrimary} />
           </Pressable>
 
           {/* Save button */}
           <Pressable
-            style={[styles.heroSaveBtn, { top: insets.top + 12 }, isRTL ? styles.heroSaveBtnRTL : undefined]}
+            style={[styles.heroSaveBtn, { top: insets.top + 8 }, isRTL && styles.heroSaveBtnRTL]}
             onPress={() => toggleSaveVendor(vendor.id)}
           >
             <MaterialIcons
@@ -120,19 +111,19 @@ export default function VendorDetailScreen() {
           <Text style={[styles.vendorName, isRTL && styles.rtlText]}>{vendor.name}</Text>
 
           <View style={[styles.ratingRow, isRTL && styles.rowReverse]}>
-            <MaterialIcons name="star" size={18} color={Colors.warning} />
+            <MaterialIcons name="star" size={16} color={Colors.warning} />
             <Text style={styles.ratingScore}>{vendor.rating}</Text>
             <Text style={styles.ratingReviews}>({vendor.reviews} {t.common.reviews})</Text>
             <Text style={styles.priceRange}>{vendor.priceRange}</Text>
           </View>
 
           <View style={[styles.locationRow, isRTL && styles.rowReverse]}>
-            <MaterialIcons name="place" size={16} color={Colors.textMuted} />
+            <MaterialIcons name="location-on" size={15} color={Colors.textMuted} />
             <Text style={styles.locationText}>{vendor.location}</Text>
           </View>
 
           {/* Tags */}
-          <View style={[styles.tagsRow, isRTL && styles.rowReverse]}>
+          <View style={[styles.tagsRow, isRTL && { flexDirection: 'row-reverse' }]}>
             {vendor.tags.map((tag) => (
               <View key={tag} style={styles.tag}>
                 <Text style={styles.tagText}>{tag}</Text>
@@ -148,9 +139,9 @@ export default function VendorDetailScreen() {
           <View style={[styles.pricingCard, isRTL && styles.rowReverse]}>
             <View>
               <Text style={[styles.pricingLabel, isRTL && styles.rtlText]}>{t.vendors.startingPrice}</Text>
-              <Text style={[styles.pricingValue, isRTL && styles.rtlText]}>{vendor.price}</Text>
+              <Text style={styles.pricingValue}>{vendor.price}</Text>
             </View>
-            <MaterialIcons name="info-outline" size={20} color={Colors.textMuted} />
+            <MaterialIcons name="local-offer" size={24} color={Colors.primary} />
           </View>
 
           {/* Reviews section */}
@@ -158,14 +149,9 @@ export default function VendorDetailScreen() {
           <View style={styles.reviewsOverview}>
             <View style={styles.reviewsScore}>
               <Text style={styles.bigScore}>{vendor.rating}</Text>
-              <View style={[styles.starsRow, isRTL && styles.rowReverse]}>
+              <View style={styles.starsRow}>
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <MaterialIcons
-                    key={s}
-                    name="star"
-                    size={16}
-                    color={s <= Math.round(vendor.rating) ? Colors.warning : Colors.border}
-                  />
+                  <MaterialIcons key={s} name="star" size={18} color={s <= Math.round(vendor.rating) ? Colors.warning : Colors.border} />
                 ))}
               </View>
               <Text style={styles.reviewsTotal}>{vendor.reviews} {t.common.reviews}</Text>
@@ -175,10 +161,10 @@ export default function VendorDetailScreen() {
       </ScrollView>
 
       {/* Contact CTA */}
-      <View style={[styles.ctaBar, isRTL && styles.rowReverse]}>
+      <View style={[styles.ctaBar, { paddingBottom: insets.bottom + Spacing.base }, isRTL && styles.rowReverse]}>
         <View>
-          <Text style={[styles.ctaPrice, isRTL && styles.rtlText]}>{vendor.price}</Text>
-          <Text style={[styles.ctaPriceLabel, isRTL && styles.rtlText]}>{t.vendors.startingPrice}</Text>
+          <Text style={styles.ctaPrice}>{vendor.price}</Text>
+          <Text style={styles.ctaPriceLabel}>{t.vendors.startingPrice}</Text>
         </View>
         <Pressable
           style={({ pressed }) => [styles.contactBtn, pressed && { opacity: 0.85 }]}
@@ -221,8 +207,8 @@ const styles = StyleSheet.create({
   },
   galleryThumbs: {
     flexDirection: 'row',
-    gap: Spacing.sm,
-    padding: Spacing.base,
+    paddingHorizontal: Spacing.base,
+    paddingVertical: Spacing.base,
     backgroundColor: Colors.surface,
   },
   rowReverse: {
@@ -238,6 +224,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.sm,
     borderWidth: 2,
     borderColor: 'transparent',
+    marginRight: Spacing.sm,
   },
   thumbActive: {
     borderColor: Colors.primary,
@@ -410,7 +397,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: Spacing.xl,
-    paddingVertical: Spacing.base,
+    paddingTop: Spacing.base,
     backgroundColor: Colors.surface,
     borderTopWidth: 1,
     borderTopColor: Colors.divider,

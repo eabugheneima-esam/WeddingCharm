@@ -17,7 +17,6 @@ export const LanguageContext = createContext<LanguageContextType | undefined>(un
 
 function detectSystemLanguage(): Language {
   try {
-    // Try to detect from I18nManager (React Native provides locale info)
     const isRTL = I18nManager.isRTL;
     if (isRTL) return 'ar';
   } catch {}

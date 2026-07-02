@@ -41,23 +41,28 @@ export default function HomeScreen() {
 
   return (
     <ScrollView
-      style={[styles.container, { paddingTop: insets.top }]}
-      showsVerticalScrollIndicator={false}
+      style={styles.container}
       contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+      contentInset={{ top: insets.top }}
+      contentOffset={{ x: 0, y: -insets.top }}
     >
       {/* Header */}
-      <View style={[styles.header, isRTL && styles.rowReverse]}>
+      <View style={[styles.header, isRTL && styles.rowReverse, { paddingTop: insets.top + Spacing.base }]}>
         <View>
           <Text style={[styles.greeting, isRTL && styles.rtlText]}>{t.home.greeting}</Text>
           <Text style={[styles.coupleNames, isRTL && styles.rtlText]}>{coupleNames}</Text>
         </View>
         <View style={[styles.headerRight, isRTL && styles.rowReverse]}>
-          <Pressable style={styles.langBtn} onPress={toggleLanguage}>
-            <MaterialIcons name="language" size={16} color={Colors.textSecondary} />
+          <Pressable
+            style={styles.langBtn}
+            onPress={toggleLanguage}
+          >
+            <MaterialIcons name="language" size={14} color={Colors.textSecondary} />
             <Text style={styles.langBtnText}>{language === 'en' ? 'عربي' : 'EN'}</Text>
           </Pressable>
           <Pressable style={styles.notifBtn}>
-            <MaterialIcons name="notifications-none" size={24} color={Colors.textPrimary} />
+            <MaterialIcons name="notifications-none" size={22} color={Colors.textPrimary} />
             <View style={styles.notifBadge} />
           </Pressable>
         </View>
@@ -71,9 +76,9 @@ export default function HomeScreen() {
         </View>
         <View style={styles.countdownDivider} />
         <View style={styles.countdownRight}>
-          <MaterialIcons name="favorite" size={20} color={Colors.primary} />
-          <Text style={styles.countdownDate}>{weddingDate}</Text>
-          <Text style={styles.countdownSublabel}>{t.home.yourWeddingDay}</Text>
+          <MaterialIcons name="favorite" size={20} color="rgba(255,255,255,0.8)" />
+          <Text style={[styles.countdownDate, isRTL && styles.rtlText]}>{weddingDate}</Text>
+          <Text style={[styles.countdownSublabel, isRTL && styles.rtlText]}>{t.home.yourWeddingDay}</Text>
         </View>
       </View>
 
@@ -81,12 +86,12 @@ export default function HomeScreen() {
       <View style={[styles.quickActions, isRTL && styles.rowReverse]}>
         {quickActions.map((action) => (
           <Pressable
-            key={action.label}
+            key={action.route}
             style={({ pressed }) => [styles.quickAction, pressed && { opacity: 0.75 }]}
             onPress={() => router.push(action.route as any)}
           >
             <View style={styles.quickActionIcon}>
-              <MaterialIcons name={action.icon as any} size={22} color={Colors.primary} />
+              <MaterialIcons name={action.icon as any} size={24} color={Colors.primary} />
             </View>
             <Text style={[styles.quickActionLabel, isRTL && styles.rtlText]}>{action.label}</Text>
           </Pressable>
@@ -112,20 +117,15 @@ export default function HomeScreen() {
               style={({ pressed }) => [styles.vendorCard, pressed && { opacity: 0.9 }]}
               onPress={() => router.push(`/vendor/${vendor.id}` as any)}
             >
-              <Image
-                source={{ uri: vendor.image }}
-                style={styles.vendorCardImage}
-                contentFit="cover"
-                transition={200}
-              />
+              <Image source={{ uri: vendor.image }} style={styles.vendorCardImage} contentFit="cover" />
               <Pressable
-                style={[styles.vendorSaveBtn, isRTL ? styles.vendorSaveBtnRTL : undefined]}
+                style={[styles.vendorSaveBtn, isRTL && styles.vendorSaveBtnRTL]}
                 onPress={() => toggleSaveVendor(vendor.id)}
               >
                 <MaterialIcons
                   name={vendor.saved ? 'bookmark' : 'bookmark-border'}
-                  size={18}
-                  color={vendor.saved ? Colors.primary : Colors.white}
+                  size={16}
+                  color={Colors.white}
                 />
               </Pressable>
               <View style={styles.vendorCardInfo}>
@@ -135,7 +135,7 @@ export default function HomeScreen() {
                   <Text style={styles.vendorCardRating}>{vendor.rating}</Text>
                   <Text style={styles.vendorCardCategory}>• {vendor.category}</Text>
                 </View>
-                <Text style={[styles.vendorCardPrice, isRTL && styles.rtlText]}>{vendor.price}</Text>
+                <Text style={styles.vendorCardPrice}>{vendor.price}</Text>
               </View>
             </Pressable>
           ))}
@@ -150,7 +150,7 @@ export default function HomeScreen() {
             <Text style={styles.seeAll}>{t.common.seeAll}</Text>
           </Pressable>
         </View>
-        <View style={[styles.inspirationGrid, isRTL && styles.rowReverse]}>
+        <View style={styles.inspirationGrid}>
           {featuredInspirations.map((item, index) => (
             <Pressable
               key={item.id}
@@ -161,16 +161,11 @@ export default function HomeScreen() {
               ]}
               onPress={() => router.push(`/inspiration/${item.id}` as any)}
             >
-              <Image
-                source={{ uri: item.image }}
-                style={styles.inspirationImage}
-                contentFit="cover"
-                transition={200}
-              />
+              <Image source={{ uri: item.image }} style={styles.inspirationImage} contentFit="cover" />
               <View style={styles.inspirationOverlay}>
-                <Text style={[styles.inspirationTitle, isRTL && styles.rtlText]} numberOfLines={1}>{item.title}</Text>
-                <View style={[styles.inspirationStats, isRTL && styles.rowReverse]}>
-                  <MaterialIcons name="favorite" size={12} color={Colors.white} />
+                <Text style={styles.inspirationTitle} numberOfLines={1}>{item.title}</Text>
+                <View style={styles.inspirationStats}>
+                  <MaterialIcons name="favorite" size={11} color={Colors.white} />
                   <Text style={styles.inspirationStatText}>{item.likes}</Text>
                 </View>
               </View>
@@ -197,7 +192,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: Spacing.xl,
-    paddingTop: Spacing.base,
     paddingBottom: Spacing.lg,
   },
   headerRight: {

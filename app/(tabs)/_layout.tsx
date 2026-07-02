@@ -35,7 +35,7 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors.tabActive,
         tabBarInactiveTintColor: Colors.tabInactive,
         tabBarLabelStyle: {
-          fontSize: 11,
+          fontSize: Typography.xs,
           fontWeight: Typography.medium,
         },
       }}

@@ -37,30 +37,23 @@ export default function InspirationDetailScreen() {
   }
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom }]}>
+    <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Hero image */}
         <View style={styles.heroContainer}>
-          <Image
-            source={{ uri: item.image }}
-            style={styles.heroImage}
-            contentFit="cover"
-            transition={300}
-          />
+          <Image source={{ uri: item.image }} style={styles.heroImage} contentFit="cover" />
+
           {/* Back */}
           <Pressable
-            style={[styles.backBtn, { top: insets.top + 12 }, isRTL ? styles.backBtnRTL : undefined]}
+            style={[styles.backBtn, { top: insets.top + 8 }, isRTL && styles.backBtnRTL]}
             onPress={() => router.back()}
           >
-            <MaterialIcons
-              name={isRTL ? 'arrow-forward' : 'arrow-back'}
-              size={22}
-              color={Colors.textPrimary}
-            />
+            <MaterialIcons name={isRTL ? 'arrow-forward' : 'arrow-back'} size={22} color={Colors.textPrimary} />
           </Pressable>
+
           {/* Share */}
-          <Pressable style={[styles.shareBtn, { top: insets.top + 12 }, isRTL ? styles.shareBtnRTL : undefined]}>
-            <MaterialIcons name="share" size={20} color={Colors.textPrimary} />
+          <Pressable style={[styles.shareBtn, { top: insets.top + 8 }, isRTL && styles.shareBtnRTL]}>
+            <MaterialIcons name="share" size={22} color={Colors.textPrimary} />
           </Pressable>
         </View>
 
@@ -68,13 +61,8 @@ export default function InspirationDetailScreen() {
         <View style={styles.content}>
           {/* Author */}
           <View style={[styles.authorRow, isRTL && styles.rowReverse]}>
-            <Image
-              source={{ uri: item.authorAvatar }}
-              style={[styles.authorAvatar, isRTL ? { marginRight: 0, marginLeft: Spacing.sm } : undefined]}
-              contentFit="cover"
-              transition={100}
-            />
-            <View style={styles.authorInfo}>
+            <Image source={{ uri: item.authorAvatar }} style={[styles.authorAvatar, !isRTL && { marginRight: Spacing.sm }]} contentFit="cover" />
+            <View style={[styles.authorInfo, isRTL && { marginRight: Spacing.sm }]}>
               <Text style={[styles.authorName, isRTL && styles.rtlText]}>{item.author}</Text>
               <Text style={[styles.postedDate, isRTL && styles.rtlText]}>{t.inspiration.sharedInspiration}</Text>
             </View>
@@ -87,7 +75,7 @@ export default function InspirationDetailScreen() {
           <Text style={[styles.title, isRTL && styles.rtlText]}>{item.title}</Text>
 
           {/* Tags */}
-          <View style={[styles.tagsRow, isRTL && styles.rowReverse]}>
+          <View style={[styles.tagsRow, isRTL && { flexDirection: 'row-reverse' }]}>
             {item.tags.map((tag) => (
               <View key={tag} style={styles.tag}>
                 <Text style={styles.tagText}>#{tag}</Text>
@@ -101,14 +89,8 @@ export default function InspirationDetailScreen() {
               style={styles.statItem}
               onPress={() => toggleLikeInspiration(item.id)}
             >
-              <MaterialIcons
-                name={item.liked ? 'favorite' : 'favorite-border'}
-                size={24}
-                color={item.liked ? Colors.primary : Colors.textMuted}
-              />
-              <Text style={[styles.statCount, item.liked && { color: Colors.primary }]}>
-                {item.likes}
-              </Text>
+              <MaterialIcons name={item.liked ? 'favorite' : 'favorite-border'} size={22} color={item.liked ? Colors.error : Colors.textMuted} />
+              <Text style={styles.statCount}>{item.likes}</Text>
               <Text style={styles.statLabel}>{t.common.loves}</Text>
             </Pressable>
 
@@ -118,23 +100,17 @@ export default function InspirationDetailScreen() {
               style={styles.statItem}
               onPress={() => toggleSaveInspiration(item.id)}
             >
-              <MaterialIcons
-                name={item.saved ? 'bookmark' : 'bookmark-border'}
-                size={24}
-                color={item.saved ? Colors.primary : Colors.textMuted}
-              />
-              <Text style={[styles.statCount, item.saved && { color: Colors.primary }]}>
-                {item.saves}
-              </Text>
+              <MaterialIcons name={item.saved ? 'bookmark' : 'bookmark-border'} size={22} color={item.saved ? Colors.primary : Colors.textMuted} />
+              <Text style={styles.statCount}>{item.saves}</Text>
               <Text style={styles.statLabel}>{t.common.saves}</Text>
             </Pressable>
 
             <View style={styles.statDivider} />
 
             <Pressable style={styles.statItem}>
-              <MaterialIcons name="share" size={24} color={Colors.textMuted} />
-              <Text style={styles.statCount}>{t.common.share}</Text>
-              <Text style={styles.statLabel}>{''}</Text>
+              <MaterialIcons name="share" size={22} color={Colors.textMuted} />
+              <Text style={styles.statCount}>{''}</Text>
+              <Text style={styles.statLabel}>{t.common.share}</Text>
             </Pressable>
           </View>
 
@@ -154,13 +130,8 @@ export default function InspirationDetailScreen() {
                   style={({ pressed }) => [styles.relatedCard, pressed && { opacity: 0.9 }]}
                   onPress={() => router.replace(`/inspiration/${related.id}` as any)}
                 >
-                  <Image
-                    source={{ uri: related.image }}
-                    style={styles.relatedImage}
-                    contentFit="cover"
-                    transition={200}
-                  />
-                  <Text style={[styles.relatedTitle, isRTL && styles.rtlText]} numberOfLines={1}>{related.title}</Text>
+                  <Image source={{ uri: related.image }} style={styles.relatedImage} contentFit="cover" />
+                  <Text style={[styles.relatedTitle, isRTL && styles.rtlText]} numberOfLines={2}>{related.title}</Text>
                 </Pressable>
               ))}
           </ScrollView>
@@ -240,7 +211,6 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    marginRight: Spacing.sm,
   },
   authorInfo: {
     flex: 1,

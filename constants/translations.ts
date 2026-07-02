@@ -1,7 +1,6 @@
 export type Language = 'en' | 'ar';
 
 export interface Translations {
-  // Common
   common: {
     save: string;
     cancel: string;
@@ -30,8 +29,6 @@ export interface Translations {
     vendorNotFound: string;
     inspirationNotFound: string;
   };
-
-  // Navigation tabs
   tabs: {
     home: string;
     vendors: string;
@@ -39,8 +36,6 @@ export interface Translations {
     community: string;
     planner: string;
   };
-
-  // Onboarding
   onboarding: {
     slide1Title: string;
     slide1Subtitle: string;
@@ -52,8 +47,6 @@ export interface Translations {
     getStarted: string;
     skip: string;
   };
-
-  // Home
   home: {
     greeting: string;
     daysToGo: string;
@@ -67,8 +60,6 @@ export interface Translations {
     featuredVendors: string;
     weddingInspiration: string;
   };
-
-  // Vendors
   vendors: {
     title: string;
     searchPlaceholder: string;
@@ -94,8 +85,6 @@ export interface Translations {
     contactMessage: string;
     galleryLabel: string;
   };
-
-  // Inspiration
   inspiration: {
     title: string;
     filters: {
@@ -110,8 +99,6 @@ export interface Translations {
     sharedInspiration: string;
     youMightLove: string;
   };
-
-  // Community
   community: {
     title: string;
     bannerText: string;
@@ -121,8 +108,6 @@ export interface Translations {
     writeFirst: string;
     oops: string;
   };
-
-  // Planner
   planner: {
     title: string;
     overallProgress: string;
@@ -167,8 +152,6 @@ export interface Translations {
       month1: string;
     };
   };
-
-  // Settings / Language
   settings: {
     language: string;
     english: string;
@@ -206,7 +189,6 @@ export const en: Translations = {
     vendorNotFound: 'Vendor not found',
     inspirationNotFound: 'Inspiration not found',
   },
-
   tabs: {
     home: 'Home',
     vendors: 'Vendors',
@@ -214,7 +196,6 @@ export const en: Translations = {
     community: 'Community',
     planner: 'Planner',
   },
-
   onboarding: {
     slide1Title: 'Plan Your\nDream Wedding',
     slide1Subtitle: 'Discover the finest vendors, venues, and inspiration for your perfect day.',
@@ -226,9 +207,8 @@ export const en: Translations = {
     getStarted: 'Get Started',
     skip: 'Skip',
   },
-
   home: {
-    greeting: 'Good morning ✨',
+    greeting: 'Good morning',
     daysToGo: 'Days to go',
     yourWeddingDay: 'Your Wedding Day',
     quickActions: {
@@ -240,7 +220,6 @@ export const en: Translations = {
     featuredVendors: 'Featured Vendors',
     weddingInspiration: 'Wedding Inspiration',
   },
-
   vendors: {
     title: 'Vendors',
     searchPlaceholder: 'Search vendors, locations...',
@@ -266,7 +245,6 @@ export const en: Translations = {
     contactMessage: 'Send an inquiry to this vendor?',
     galleryLabel: 'Gallery',
   },
-
   inspiration: {
     title: 'Inspiration',
     filters: {
@@ -281,7 +259,6 @@ export const en: Translations = {
     sharedInspiration: 'Shared their inspiration',
     youMightLove: 'You might also love',
   },
-
   community: {
     title: 'Community',
     bannerText: 'Join 12,400+ couples sharing their journey',
@@ -291,7 +268,6 @@ export const en: Translations = {
     writeFirst: 'Please write something before posting.',
     oops: 'Oops',
   },
-
   planner: {
     title: 'Wedding Planner',
     overallProgress: 'Overall Progress',
@@ -336,7 +312,6 @@ export const en: Translations = {
       month1: '1 month before',
     },
   },
-
   settings: {
     language: 'Language',
     english: 'English',
@@ -374,7 +349,6 @@ export const ar: Translations = {
     vendorNotFound: 'لم يتم العثور على المزود',
     inspirationNotFound: 'لم يتم العثور على الإلهام',
   },
-
   tabs: {
     home: 'الرئيسية',
     vendors: 'المزودون',
@@ -382,7 +356,6 @@ export const ar: Translations = {
     community: 'المجتمع',
     planner: 'المخطط',
   },
-
   onboarding: {
     slide1Title: 'خططي لحفل\nزفافك المثالي',
     slide1Subtitle: 'اكتشفي أفضل المزودين والأماكن والأفكار ليومك الاستثنائي.',
@@ -394,9 +367,8 @@ export const ar: Translations = {
     getStarted: 'ابدأي الآن',
     skip: 'تخطي',
   },
-
   home: {
-    greeting: 'صباح الخير ✨',
+    greeting: 'صباح الخير',
     daysToGo: 'يوم متبقٍ',
     yourWeddingDay: 'يوم زفافك',
     quickActions: {
@@ -408,7 +380,6 @@ export const ar: Translations = {
     featuredVendors: 'مزودون مميزون',
     weddingInspiration: 'إلهام الزفاف',
   },
-
   vendors: {
     title: 'المزودون',
     searchPlaceholder: 'ابحث عن مزودين، مواقع...',
@@ -417,7 +388,7 @@ export const ar: Translations = {
       all: 'الكل',
       venues: 'القاعات',
       flowers: 'الزهور',
-      catering: 'الطعام',
+      catering: 'التموين',
       photos: 'التصوير',
       music: 'الموسيقى',
       dress: 'الفستان',
@@ -426,56 +397,53 @@ export const ar: Translations = {
     startingPrice: 'يبدأ من',
     startingFrom: 'من',
     location: 'الموقع',
-    about: 'نبذة',
+    about: 'عن المزود',
     pricing: 'الأسعار',
     reviewsTitle: 'التقييمات',
     sendInquiry: 'إرسال استفسار',
     contactTitle: 'تواصل',
     contactMessage: 'هل تريد إرسال استفسار لهذا المزود؟',
-    galleryLabel: 'معرض الصور',
+    galleryLabel: 'المعرض',
   },
-
   inspiration: {
-    title: 'الإلهام',
+    title: 'إلهام',
     filters: {
       all: 'الكل',
       garden: 'حديقة',
       beach: 'شاطئ',
       rustic: 'ريفي',
-      floral: 'زهري',
+      floral: 'زهور',
       romantic: 'رومانسي',
       classic: 'كلاسيكي',
     },
     sharedInspiration: 'شارك إلهامه',
     youMightLove: 'قد يعجبك أيضاً',
   },
-
   community: {
     title: 'المجتمع',
-    bannerText: 'انضم لأكثر من ١٢٬٤٠٠ زوج يشاركون رحلتهم',
+    bannerText: 'انضم لأكثر من 12,400 زوج يشاركون رحلتهم',
     newPost: 'نشر',
     newPostTitle: 'منشور جديد',
     postPlaceholder: 'شارك شيئاً مع المجتمع...',
     writeFirst: 'يرجى كتابة شيء قبل النشر.',
     oops: 'عذراً',
   },
-
   planner: {
     title: 'مخطط الزفاف',
-    overallProgress: 'التقدم الإجمالي',
+    overallProgress: 'التقدم الكلي',
     complete: 'مكتمل',
-    toDo: 'قيد الانتظار',
-    completed: 'مكتملة',
+    toDo: 'المهام',
+    completed: 'المكتملة',
     addTask: 'إضافة مهمة',
     addTaskTitle: 'إضافة مهمة',
     taskNameLabel: 'اسم المهمة',
-    taskNamePlaceholder: 'مثال: حجز مصففة شعر',
+    taskNamePlaceholder: 'مثال: حجز مصففة الشعر',
     categories: {
       all: 'الكل',
       venue: 'القاعة',
       photos: 'التصوير',
-      attire: 'الأزياء',
-      catering: 'الطعام',
+      attire: 'الملابس',
+      catering: 'التموين',
       flowers: 'الزهور',
       guests: 'الضيوف',
       travel: 'السفر',
@@ -483,28 +451,27 @@ export const ar: Translations = {
     },
     checklistItems: {
       bookVenue: 'حجز قاعة الزفاف',
-      hirePhotographer: 'توظيف مصور',
+      hirePhotographer: 'تعيين مصور',
       chooseDress: 'اختيار فستان الزفاف',
-      sendSaveDates: 'إرسال بطاقات حفظ التاريخ',
-      bookCatering: 'حجز خدمة الطعام',
-      scheduleCakeTasting: 'تحديد موعد تذوق الكيك',
+      sendSaveDates: 'إرسال إشعار الحجز',
+      bookCatering: 'حجز خدمة التموين',
+      scheduleCakeTasting: 'جدولة تذوق الكيك',
       bookFlorist: 'حجز محل الزهور',
       planHoneymoon: 'التخطيط لشهر العسل',
       sendInvitations: 'إرسال الدعوات',
       finalDressFitting: 'قياس الفستان النهائي',
     },
     dueDateLabels: {
-      months12: 'قبل ١٢ شهراً',
-      months10: 'قبل ١٠ أشهر',
-      months9: 'قبل ٩ أشهر',
-      months8: 'قبل ٨ أشهر',
-      months6: 'قبل ٦ أشهر',
-      months5: 'قبل ٥ أشهر',
-      months3: 'قبل ٣ أشهر',
+      months12: 'قبل 12 شهراً',
+      months10: 'قبل 10 أشهر',
+      months9: 'قبل 9 أشهر',
+      months8: 'قبل 8 أشهر',
+      months6: 'قبل 6 أشهر',
+      months5: 'قبل 5 أشهر',
+      months3: 'قبل 3 أشهر',
       month1: 'قبل شهر واحد',
     },
   },
-
   settings: {
     language: 'اللغة',
     english: 'الإنجليزية',
